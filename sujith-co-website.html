@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sujith - Re-engineering Reality</title>
+    <meta name="description" content="I don't solve problems. I re-engineer reality. Building sovereign water capabilities through Metal-Organic Frameworks.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-space: #0A0E27;
+            --crystalline-cyan: #00D9FF;
+            --desorption-orange: #FF6B35;
+            --lab-white: #E8E8E8;
+            --matrix-green: #39FF14;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-space);
+            color: var(--lab-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Zone Container */
+        .zone {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        /* ZONE 1: THE ENTRY NODE */
+        #zone1 {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+        }
+
+        #neural-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--crystalline-cyan), var(--matrix-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .mode-switch-container {
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .switch {
+            position: relative;
+            width: 120px;
+            height: 60px;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            border: 2px solid var(--crystalline-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .switch-slider {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 48px;
+            height: 48px;
+            background: var(--crystalline-cyan);
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 20px var(--crystalline-cyan);
+        }
+
+        .switch.desorption .switch-slider {
+            transform: translateX(60px);
+            background: var(--desorption-orange);
+            box-shadow: 0 0 20px var(--desorption-orange);
+        }
+
+        .switch.desorption {
+            border-color: var(--desorption-orange);
+        }
+
+        .mode-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .mode-label.active {
+            opacity: 1;
+            color: var(--crystalline-cyan);
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ZONE 2: THE IDEA VAULT */
+        #zone2 {
+            background: linear-gradient(180deg, #0A0E27 0%, #1a1445 100%);
+        }
+
+        .vault-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .vault-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--crystalline-cyan);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--crystalline-cyan) 0%, var(--matrix-green) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--crystalline-cyan);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+        }
+
+        .project-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--crystalline-cyan);
+        }
+
+        .complexity-bar {
+            margin: 1rem 0;
+        }
+
+        .bar-label {
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--crystalline-cyan), var(--matrix-green));
+            border-radius: 4px;
+            transition: width 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .impact-stat {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--matrix-green);
+            margin-top: 1rem;
+        }
+
+        /* ZONE 3: THE LOGIC FLOW */
+        #zone3 {
+            background: #0A0E27;
+            flex-direction: column;
+        }
+
+        .logic-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .logic-step {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .logic-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .logic-visual {
+            flex: 1;
+            min-height: 300px;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logic-text {
+            flex: 1;
+        }
+
+        .logic-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--crystalline-cyan);
+        }
+
+        .logic-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ZONE 4: THE SOVEREIGN ROADMAP */
+        #zone4 {
+            background: linear-gradient(180deg, #0A0E27 0%, #1a1f3a 100%);
+        }
+
+        .roadmap-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--crystalline-cyan), var(--matrix-green));
+        }
+
+        .timeline-items {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--crystalline-cyan);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            box-shadow: 0 0 20px var(--crystalline-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .timeline-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--crystalline-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-event {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .metric-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            color: var(--matrix-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(57, 255, 20, 0.1));
+            border: 2px solid var(--crystalline-cyan);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .cta-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--crystalline-cyan);
+            color: var(--deep-space);
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--matrix-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.4);
+        }
+
+        /* ZONE 5: THE ALCHEMIST'S LAB */
+        #zone5 {
+            background: linear-gradient(180deg, #1a1f3a 0%, #0A0E27 100%);
+        }
+
+        .lab-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .skill-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--glass-bg);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            color: var(--crystalline-cyan);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .skill-icon {
+            font-size: 1.5rem;
+        }
+
+        .skill-info {
+            flex: 1;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--lab-white);
+        }
+
+        .skill-desc {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logic-step {
+                flex-direction: column;
+            }
+
+            .timeline-items {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .timeline-line {
+                width: 2px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-space);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            color: var(--crystalline-cyan);
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">SUJITH.CO</div>
+    </div>
+
+    <!-- ZONE 1: THE ENTRY NODE -->
+    <section id="zone1" class="zone">
+        <canvas id="neural-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">I don't solve problems.<br>I re-engineer reality.</h1>
+            
+            <div class="mode-switch-container">
+                <span class="mode-label active" id="adsorptionLabel">ADSORPTION</span>
+                <div class="switch" id="modeSwitch">
+                    <div class="switch-slider"></div>
+                </div>
+                <span class="mode-label" id="desorptionLabel">DESORPTION</span>
+            </div>
+            
+            <p class="mono" style="font-size: 1.1rem; opacity: 0.8; margin-top: 2rem;">
+                <span id="modeMessage">Capturing complexity from chaos</span>
+            </p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <svg width="30" height="50" viewBox="0 0 30 50">
+                <rect x="5" y="5" width="20" height="35" rx="10" fill="none" stroke="var(--crystalline-cyan)" stroke-width="2"/>
+                <circle cx="15" cy="15" r="3" fill="var(--crystalline-cyan)">
+                    <animate attributeName="cy" from="15" to="30" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ZONE 2: THE IDEA VAULT -->
+    <section id="zone2" class="zone">
+        <div class="vault-container">
+            <h2 class="vault-title">🧪 The Idea Vault</h2>
+            <div class="projects-grid">
+                <div class="project-card" data-complexity="95">
+                    <div class="project-icon">🌊</div>
+                    <h3>GreenGlay AWG</h3>
+                    <p>Metal-Organic Framework based atmospheric water generator. 10L/day, 100% solar powered, zero emissions.</p>
+                    <div class="complexity-bar">
+                        <div class="bar-label">Complexity Level</div>
+                        <div class="bar"><div class="bar-fill" style="width: 0%;" data-target="95"></div></div>
+                    </div>
+                    <div class="impact-stat">💧 Impact: 2.1B people in water-scarce regions</div>
+                </div>
+
+                <div class="project-card" data-complexity="85">
+                    <div class="project-icon">☀️</div>
+                    <h3>Neo-Oasis</h3>
+                    <p>Solar-integrated AWG for off-grid deployment. Targets Sri Lankan dry zone communities.</p>
+                    <div class="complexity-bar">
+                        <div class="bar-label">Complexity Level</div>
+                        <div class="bar"><div class="bar-fill" style="width: 0%;" data-target="85"></div></div>
+                    </div>
+                    <div class="impact-stat">🏜️ Target: 50,000 households by 2030</div>
+                </div>
+
+                <div class="project-card" data-complexity="78">
+                    <div class="project-icon">♻️</div>
+                    <h3>E-Waste to Catalyst</h3>
+                    <p>Mining precious metals from circuit boards for MOF synthesis. Circular economy at molecular scale.</p>
+                    <div class="complexity-bar">
+                        <div class="bar-label">Complexity Level</div>
+                        <div class="bar"><div class="bar-fill" style="width: 0%;" data-target="78"></div></div>
+                    </div>
+                    <div class="impact-stat">🔋 Recovers 40% more metal than traditional methods</div>
+                </div>
+
+                <div class="project-card" data-complexity="82">
+                    <div class="project-icon">🤖</div>
+                    <h3>TinyML Optimization</h3>
+                    <p>Edge AI for real-time MOF performance tuning. Predicts optimal desorption cycles.</p>
+                    <div class="complexity-bar">
+                        <div class="bar-label">Complexity Level</div>
+                        <div class="bar"><div class="bar-fill" style="width: 0%;" data-target="82"></div></div>
+                    </div>
+                    <div class="impact-stat">⚡ Reduces energy consumption by 40%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONE 3: THE LOGIC FLOW -->
+    <section id="zone3" class="zone">
+        <div class="logic-container">
+            <h2 class="vault-title">🧬 My Brain's Operating System</h2>
+            
+            <div class="logic-step">
+                <div class="logic-visual">
+                    <canvas class="particles-canvas" id="noise-canvas"></canvas>
+                </div>
+                <div class="logic-text">
+                    <h3>1. NOISE</h3>
+                    <p>Climate change. Water scarcity. 2.1 billion people without clean water. 785 million without basic access. The world drowns in complexity while thirsting for solutions.</p>
+                </div>
+            </div>
+
+            <div class="logic-step">
+                <div class="logic-text">
+                    <h3>2. FILTER</h3>
+                    <p>Strip away the politics, the economics, the symptoms. What remains? Physics. Thermodynamics. Molecular behavior. First principles thinking cuts through the noise.</p>
+                </div>
+                <div class="logic-visual">
+                    <canvas class="particles-canvas" id="filter-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="logic-step">
+                <div class="logic-visual">
+                    <canvas class="particles-canvas" id="synthesis-canvas"></canvas>
+                </div>
+                <div class="logic-text">
+                    <h3>3. SYNTHESIS</h3>
+                    <p>Metal-Organic Frameworks. Crystalline structures with infinite surface area. Nature's water magnet. Adsorb at night. Desorb with solar heat. Simplicity emerging from chaos.</p>
+                </div>
+            </div>
+
+            <div class="logic-step">
+                <div class="logic-text">
+                    <h3>4. IMPACT</h3>
+                    <p>10 liters per day. Off-grid. Scalable to millions. From molecular insight to planetary infrastructure. This is how you re-engineer reality.</p>
+                </div>
+                <div class="logic-visual">
+                    <canvas class="particles-canvas" id="impact-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONE 4: THE SOVEREIGN ROADMAP -->
+    <section id="zone4" class="zone">
+        <div class="roadmap-container">
+            <h2 class="vault-title">🇦🇺 The Sovereign Roadmap</h2>
+            
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-event">CSIRO Testing<br>& Validation</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2027</div>
+                        <div class="timeline-event">Patent Filing<br>& Scale-up</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2028</div>
+                        <div class="timeline-event">Sri Lanka<br>Dry Zone Deployment</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2035</div>
+                        <div class="timeline-event">Global Scale<br>2.1B Served</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">50K</div>
+                    <div class="metric-label">Devices by 2030</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">500M</div>
+                    <div class="metric-label">Liters/Year</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">&lt;$200</div>
+                    <div class="metric-label">Cost per Unit at Scale</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Solar Powered</div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>"I'm not raising money. I'm recruiting co-engineers for planetary infrastructure."</h3>
+                <p style="margin-top: 1rem; opacity: 0.8;">Building Sovereign Water Capabilities for Water-Scarce Nations</p>
+                <a href="#contact" class="cta-button">Download Technical Brief</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONE 5: THE ALCHEMIST'S LAB -->
+    <section id="zone5" class="zone">
+        <div class="lab-container">
+            <h2 class="vault-title">🛠️ The Alchemist's Lab</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 2rem;">
+                No degree. Only depth. These are my tools of re-engineering.
+            </p>
+
+            <div class="skill-categories">
+                <div class="skill-category">
+                    <h3>🔧 Hardware Bench</h3>
+                    <div class="skill-item">
+                        <span class="skill-icon">🧠</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Arduino Mega 2560</div>
+                            <div class="skill-desc">Brain of the prototype</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🍓</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Raspberry Pi 4</div>
+                            <div class="skill-desc">Data collection nerve center</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🖨️</span>
+                        <div class="skill-info">
+                            <div class="skill-name">PETG 3D Printer</div>
+                            <div class="skill-desc">Rapid prototyping arm</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">⚡</span>
+                        <div class="skill-info">
+                            <div class="skill-name">PCB Mill</div>
+                            <div class="skill-desc">Circuit sculpture tool</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Software Toolkit</h3>
+                    <div class="skill-item">
+                        <span class="skill-icon">🐍</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Python</div>
+                            <div class="skill-desc">Data analysis & automation</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🤖</span>
+                        <div class="skill-info">
+                            <div class="skill-name">TensorFlow Lite</div>
+                            <div class="skill-desc">TinyML models for edge optimization</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">📐</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Fusion 360</div>
+                            <div class="skill-desc">CAD design & simulation</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🔌</span>
+                        <div class="skill-info">
+                            <div class="skill-name">KiCad</div>
+                            <div class="skill-desc">PCB layout & schematic design</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔬 Science Library</h3>
+                    <div class="skill-item">
+                        <span class="skill-icon">💎</span>
+                        <div class="skill-info">
+                            <div class="skill-name">MOF Chemistry</div>
+                            <div class="skill-desc">Metal-Organic Framework synthesis</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🌡️</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Heat Transfer</div>
+                            <div class="skill-desc">Thermodynamic optimization</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">☀️</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Solar Energy</div>
+                            <div class="skill-desc">Photovoltaic integration</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">💧</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Adsorption Kinetics</div>
+                            <div class="skill-desc">Molecular capture & release dynamics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ZONE 1: Neural Network Animation
+        const neuralCanvas = document.getElementById('neural-canvas');
+        const neuralCtx = neuralCanvas.getContext('2d');
+        neuralCanvas.width = window.innerWidth;
+        neuralCanvas.height = window.innerHeight;
+
+        let nodes = [];
+        let connections = [];
+        let isDesorption = false;
+
+        class Node {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 3 + 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > neuralCanvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > neuralCanvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                const color = isDesorption ? 'rgba(255, 107, 53, 0.8)' : 'rgba(0, 217, 255, 0.8)';
+                neuralCtx.beginPath();
+                neuralCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                neuralCtx.fillStyle = color;
+                neuralCtx.fill();
+            }
+        }
+
+        function initNodes() {
+            nodes = [];
+            for (let i = 0; i < 80; i++) {
+                nodes.push(new Node(
+                    Math.random() * neuralCanvas.width,
+                    Math.random() * neuralCanvas.height
+                ));
+            }
+        }
+
+        function drawConnections() {
+            const color = isDesorption ? 'rgba(255, 107, 53, 0.15)' : 'rgba(0, 217, 255, 0.15)';
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        neuralCtx.beginPath();
+                        neuralCtx.moveTo(nodes[i].x, nodes[i].y);
+                        neuralCtx.lineTo(nodes[j].x, nodes[j].y);
+                        neuralCtx.strokeStyle = color;
+                        neuralCtx.lineWidth = 1;
+                        neuralCtx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateNeural() {
+            neuralCtx.fillStyle = 'rgba(10, 14, 39, 0.1)';
+            neuralCtx.fillRect(0, 0, neuralCanvas.width, neuralCanvas.height);
+
+            drawConnections();
+            
+            nodes.forEach(node => {
+                node.update();
+                node.draw();
+            });
+
+            requestAnimationFrame(animateNeural);
+        }
+
+        initNodes();
+        animateNeural();
+
+        // Mode Switch
+        const modeSwitch = document.getElementById('modeSwitch');
+        const adsorptionLabel = document.getElementById('adsorptionLabel');
+        const desorptionLabel = document.getElementById('desorptionLabel');
+        const modeMessage = document.getElementById('modeMessage');
+
+        modeSwitch.addEventListener('click', () => {
+            modeSwitch.classList.toggle('desorption');
+            isDesorption = !isDesorption;
+
+            if (isDesorption) {
+                adsorptionLabel.classList.remove('active');
+                desorptionLabel.classList.add('active');
+                desorptionLabel.style.color = '#FF6B35';
+                modeMessage.textContent = 'Releasing solutions into reality';
+            } else {
+                desorptionLabel.classList.remove('active');
+                adsorptionLabel.classList.add('active');
+                desorptionLabel.style.color = '';
+                modeMessage.textContent = 'Capturing complexity from chaos';
+            }
+        });
+
+        // ZONE 2: Project Cards Animation
+        const observerOptions = {
+            threshold: 0.3
+        };
+
+        const projectObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.bar-fill');
+                    const target = fill.getAttribute('data-target');
+                    setTimeout(() => {
+                        fill.style.width = target + '%';
+                    }, 300);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            projectObserver.observe(card);
+        });
+
+        // ZONE 3: Logic Flow Animation
+        const logicObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.logic-step').forEach(step => {
+            logicObserver.observe(step);
+        });
+
+        // Particles for Logic Visualizations
+        function createParticleSystem(canvasId, particleCount, color) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const particles = [];
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 2;
+                    this.vy = (Math.random() - 0.5) * 2;
+                    this.radius = Math.random() * 2 + 1;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(10, 14, 39, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // Initialize particle systems
+        setTimeout(() => {
+            createParticleSystem('noise-canvas', 100, 'rgba(255, 255, 255, 0.3)');
+            createParticleSystem('filter-canvas', 50, 'rgba(0, 217, 255, 0.6)');
+            createParticleSystem('synthesis-canvas', 30, 'rgba(57, 255, 20, 0.8)');
+            createParticleSystem('impact-canvas', 150, 'rgba(0, 217, 255, 0.4)');
+        }, 1000);
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            neuralCanvas.width = window.innerWidth;
+            neuralCanvas.height = window.innerHeight;
+            initNodes();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
